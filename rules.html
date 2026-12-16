@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FULL BODY">
+<meta name="theme-color" content="#090909">
+<title>FULL BODY | Правила</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a0b;--card:#131517;--border:#292d31;--text:#f2f3f4;--muted:#92989e}
+*{box-sizing:border-box;margin:0;padding:0}
+a{text-decoration:none;color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:radial-gradient(ellipse at 50% -15%,#25292d 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,sans-serif;padding:35px 18px 60px}
+.container{max-width:900px;margin:0 auto}
+.header{text-align:center;margin-bottom:36px}
+.eyebrow{color:#aeb4ba;font-size:10px;font-weight:800;letter-spacing:3.5px;margin-bottom:15px}
+h1{font-size:clamp(38px,8vw,68px);font-weight:900;letter-spacing:-3px;line-height:1}
+h1 span{color:#777f87}
+.subtitle{color:var(--muted);font-size:11px;margin-top:15px;letter-spacing:2px}
+.section-title{font-size:10px;font-weight:800;letter-spacing:2.5px;color:var(--muted);margin-bottom:13px}
+.schedule,.schedulee{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:35px}
+.schedule-item{background:linear-gradient(145deg,#191c1f,#111315);border:1px solid var(--border);border-radius:15px;padding:18px 10px;text-align:center;transition:border-color .2s,transform .2s}
+.schedule-item:hover{border-color:#555d65;transform:translateY(-2px)}
+.schedule-day{color:#c4c9ce;font-size:10px;font-weight:800;letter-spacing:2px}
+.schedule-name{font-size:14px;font-weight:700;margin-top:8px}
+.schedule-desc{color:var(--muted);font-size:10px;margin-top:6px}
+.workout{background:linear-gradient(145deg,#171a1d,#111315);border:1px solid var(--border);border-radius:19px;padding:24px;margin-bottom:22px;position:relative;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.17)}
+.workout:before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#aeb5bc,transparent 75%)}
+.workout-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:21px}
+.day-number{color:#929ba3;font-size:10px;font-weight:800;letter-spacing:2.5px;margin-bottom:8px}
+.workout h2{font-size:25px;font-weight:800;letter-spacing:-.8px}
+.tag{background:#222629;border:1px solid #3b4146;color:#d2d6da;border-radius:30px;padding:8px 11px;font-size:9px;font-weight:800;white-space:nowrap;letter-spacing:.7px}
+.table-head,.exercise-row{display:grid;grid-template-columns:1fr 115px}
+.table-head{padding:0 12px 11px;border-bottom:1px solid var(--border);color:#828a91;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.table-head div:last-child{text-align:right}
+.exercise-list{display:flex;flex-direction:column;gap:5px;padding-top:7px}
+.exercise-row{align-items:center;min-height:48px;padding:8px 12px;border:1px solid transparent;border-radius:9px}
+.exercise-row:hover{background:#202428;border-color:#343a40}
+.exercise-info{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.exercise-number{color:#747c83;font-size:10px;font-weight:700;min-width:19px}
+.exercise-name{font-size:12px;font-weight:600;line-height:1.5}
+.sets{text-align:right;color:#e1e4e7;font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.exercise-type,.bonus{display:inline-block;padding:4px 7px;border-radius:5px;color:#c1c7cc;font-size:8px;font-weight:800;letter-spacing:.6px;white-space:nowrap}
+.exercise-type{background:#590d0d;border:1px solid #7d0808}
+.bonus{background:#25292d;border:1px solid #41474d}
+.tips{background:linear-gradient(145deg,#171a1d,#111315);border:1px solid var(--border);border-radius:18px;padding:22px;margin-top:32px}
+.tips h3{font-size:13px;font-weight:800;letter-spacing:1.5px;margin-bottom:18px}
+.tip{display:flex;gap:13px;margin-bottom:17px;align-items:flex-start}
+.tip:last-child{margin-bottom:0}
+.tip-icon{width:29px;height:29px;flex-shrink:0;background:#252a2e;border:1px solid #3a4147;color:#d3d7db;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.tip-text strong{display:block;font-size:11px;margin-bottom:5px}
+.tip-text p{color:var(--muted);font-size:11px;line-height:1.65}
+.footer{text-align:center;margin-top:32px;color:#626970;font-size:9px;letter-spacing:2.5px;font-weight:800}
+.bottom-nav{display:none}
+@media(max-width:600px){
+ body{padding:25px 10px calc(88px + env(safe-area-inset-bottom))}
+ .header{margin-bottom:24px}
+ .workout{padding:17px 10px;border-radius:15px}
+ .workout h2{font-size:21px}
+ .tag{font-size:8px;padding:7px 8px}
+ .table-head,.exercise-row{grid-template-columns:minmax(0,1fr) 86px}
+ .table-head{font-size:8px;padding-left:8px;padding-right:8px}
+ .exercise-row{padding:9px 7px;min-height:47px}
+ .exercise-number{font-size:9px;min-width:16px}
+ .exercise-name{font-size:10px}
+ .exercise-type{font-size:7px;padding:3px 5px}
+ .sets{font-size:10px}
+ .section-title{text-align:center;margin-bottom:10px}
+ .schedule{display:flex;gap:8px;margin-bottom:25px}
+ .schedule-item{flex:1;min-width:0;padding:13px 5px;border-radius:12px}
+ .schedule-item:hover{transform:none}
+ .schedule-day{font-size:13px;letter-spacing:1px}
+ .schedule-name,.schedule-desc,.schedulee{display:none}
+ .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;width:100%;justify-content:space-around;align-items:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(15,17,19,.96);border-top:1px solid #292d31;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:1000}
+ .bottom-nav a{color:#c4c9ce;font-size:11px;font-weight:700;text-align:center;padding:9px 20px;border-radius:10px}
+ .bottom-nav a:active{background:#292d31;color:#fff}
+}
+</style>
+<style>
+.bottom-nav{display:none}
+@media(max-width:600px){
+ .bottom-nav{display:flex;position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-around;align-items:center;padding:7px;background:rgba(22,24,27,.94);border:1px solid #3a4046;border-radius:22px;box-shadow:0 10px 35px rgba(0,0,0,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:1000}
+ .bottom-nav a{flex:1;color:#c4c9ce;font-size:11px;font-weight:700;text-align:center;padding:12px 7px;border-radius:16px}
+ .bottom-nav a.active{background:#30363c;color:#fff}
+}
+@media(min-width:601px){
+ .bottom-nav{display:flex;justify-content:center;gap:8px;margin:24px auto 0}
+ .bottom-nav a{color:#c4c9ce;background:#191c1f;border:1px solid #343a40;border-radius:14px;padding:12px 20px;font-size:11px;font-weight:700}
+ .bottom-nav a.active{background:#30363c;color:#fff}
+}
+</style></head>
+<body>
+<div class="container">
+<header class="header"><div class="eyebrow">Персональная программа тренировок</div><h1>FULL <span>BODY</span></h1><div class="subtitle">3 Дня · Тренировочный сплит</div></header>
+<div id="rule" class="tips">
+<h3>✦ Правила тренировок</h3>
+<div class="tip"><div class="tip-icon">01</div><div class="tip-text"><strong>ПРОГРЕССИЯ НАГРУЗКИ</strong><p>Когда выполняешь все подходы по 10 повторений с чистой техникой, можно немного увеличить рабочий вес.</p></div></div>
+<div class="tip"><div class="tip-icon">02</div><div class="tip-text"><strong>ОТДЫХ МЕЖДУ ПОДХОДАМИ</strong><p>Базовые упражнения: 2–3 минуты. Изолирующие упражнения: 60–120 секунд. Отдыхай дольше, если не восстановил дыхание.</p></div></div>
+<div class="tip"><div class="tip-icon">03</div><div class="tip-text"><strong>ВОССТАНОВЛЕНИЕ</strong><p>Хороший сон перед троенеровкой и нормальное питание.</p></div></div>
+<div class="tip"><div class="tip-icon">04</div><div class="tip-text"><strong>ТЕХНИКА ПРЕЖДЕ ВЕСА</strong><p>Ебаные ебланы не гонитесь за весом, делайте на технику сучки.</p></div></div>
+<div class="tip"><div class="tip-icon">05</div><div class="tip-text"><strong>ВРЕМЯ В ЗАЛЕ</strong><p>Время тренеровки не должно превышать более 1,5 часа (День с жим на max не включается)</p></div></div>
+<div class="tip"><div class="tip-icon">06</div><div class="tip-text"><strong>ВОДА</strong><p>Во время тренеровки принимать какую-либо житкость.</p></div></div>
+</div>
+<footer class="footer">GYM · NCK · ДАНЯ · ВАНЯ</footer>
+</div>
+<nav class="bottom-nav"><a href="./full.html">Тренировки</a><a href="./strength.html">Силовые</a><a href="./rules.html" class="active">Правила</a></nav>
+</body>
+</html>

@@ -58,30 +58,19 @@ h1 span{color:#777f87}
 .tip-text strong{display:block;font-size:11px;margin-bottom:5px}
 .tip-text p{color:var(--muted);font-size:11px;line-height:1.65}
 .footer{text-align:center;margin-top:32px;color:#626970;font-size:9px;letter-spacing:2.5px;font-weight:800}
+
 .bottom-nav{display:none}
 @media(max-width:600px){
- body{padding:25px 10px calc(88px + env(safe-area-inset-bottom))}
- .header{margin-bottom:24px}
- .workout{padding:17px 10px;border-radius:15px}
- .workout h2{font-size:21px}
- .tag{font-size:8px;padding:7px 8px}
- .table-head,.exercise-row{grid-template-columns:minmax(0,1fr) 86px}
- .table-head{font-size:8px;padding-left:8px;padding-right:8px}
- .exercise-row{padding:9px 7px;min-height:47px}
- .exercise-number{font-size:9px;min-width:16px}
- .exercise-name{font-size:10px}
- .exercise-type{font-size:7px;padding:3px 5px}
- .sets{font-size:10px}
- .section-title{text-align:center;margin-bottom:10px}
- .schedule{display:flex;gap:8px;margin-bottom:25px}
- .schedule-item{flex:1;min-width:0;padding:13px 5px;border-radius:12px}
- .schedule-item:hover{transform:none}
- .schedule-day{font-size:13px;letter-spacing:1px}
- .schedule-name,.schedule-desc,.schedulee{display:none}
- .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;width:100%;justify-content:space-around;align-items:center;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:rgba(15,17,19,.96);border-top:1px solid #292d31;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:1000}
- .bottom-nav a{color:#c4c9ce;font-size:11px;font-weight:700;text-align:center;padding:9px 20px;border-radius:10px}
- .bottom-nav a:active{background:#292d31;color:#fff}
+ .bottom-nav{display:flex;position:fixed;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));justify-content:space-around;align-items:center;padding:7px;background:rgba(22,24,27,.94);border:1px solid #3a4046;border-radius:22px;box-shadow:0 10px 35px rgba(0,0,0,.45);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:1000}
+ .bottom-nav a{flex:1;color:#c4c9ce;font-size:11px;font-weight:700;text-align:center;padding:12px 7px;border-radius:16px}
+ .bottom-nav a.active{background:#30363c;color:#fff}
 }
+@media(min-width:601px){
+ .bottom-nav{display:flex;justify-content:center;gap:8px;margin:24px auto 0}
+ .bottom-nav a{color:#c4c9ce;background:#191c1f;border:1px solid #343a40;border-radius:14px;padding:12px 20px;font-size:11px;font-weight:700}
+ .bottom-nav a.active{background:#30363c;color:#fff}
+}
+
 </style>
 </head>
 <body>
@@ -136,39 +125,12 @@ h1 span{color:#777f87}
 <div class="exercise-row"><div class="exercise-info"><span class="exercise-number">07</span><span class="exercise-name">Хаммам</span><span class="bonus">Чилл</span></div><div class="sets">До 09:15 pm</div></div>
 </div></section>
 
-<section class="workout">
-<div class="workout-header"><div><div id="sil" class="day-number">--- / ---</div><h2>Силовые</h2></div><div class="tag">Рабочие</div></div>
-<div class="table-head"><div>УПРАЖНЕНИЕ</div><div>КГ x Даня / Ваня</div></div>
-<div class="exercise-list">
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">01</span><span class="exercise-name">Жим лёжа</span><span class="bonus">90 / 85</span></div><div class="sets">70 / 60</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">02</span><span class="exercise-name">Тяга верхнего блока</span></div><div class="sets">45 / 45</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">03</span><span class="exercise-name">Бабочка</span></div><div class="sets">30 / 20</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">04</span><span class="exercise-name">Махи гантелями в стороны</span></div><div class="sets">14 / 12</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">05</span><span class="exercise-name">Скамья Скотта x Предплечья</span></div><div class="sets">30 x 25 / 25 х 20</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">06</span><span class="exercise-name">Жим лежа под наклоном</span></div><div class="sets">60 / 50</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">07</span><span class="exercise-name">Тяга на спину в кроссовере</span></div><div class="sets">25 / 22,5</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">08</span><span class="exercise-name">Разведение на заднюю дельту</span></div><div class="sets">25 / 20</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">09</span><span class="exercise-name">Молотки с гантелями</span></div><div class="sets">16 / 14</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">10</span><span class="exercise-name">Трицепс в кроссовере</span></div><div class="sets">25 / 22,5</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">11</span><span class="exercise-name">Шраги с гантелями</span></div><div class="sets">20 / 18</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">12</span><span class="exercise-name">Жим гантелей</span></div><div class="sets">28 / 22</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">13</span><span class="exercise-name">Тяга гантели из за головы</span></div><div class="sets">22 / 18</div></div>
-<div class="exercise-row"><div class="exercise-info"><span class="exercise-number">14</span><span class="exercise-name">Тяга нижнего блока</span></div><div class="sets">30 / 25</div></div>
-</div></section>
 
-<div id="rule" class="tips">
-<h3>✦ Правила тренировок</h3>
-<div class="tip"><div class="tip-icon">01</div><div class="tip-text"><strong>ПРОГРЕССИЯ НАГРУЗКИ</strong><p>Когда выполняешь все подходы по 10 повторений с чистой техникой, можно немного увеличить рабочий вес.</p></div></div>
-<div class="tip"><div class="tip-icon">02</div><div class="tip-text"><strong>ОТДЫХ МЕЖДУ ПОДХОДАМИ</strong><p>Базовые упражнения: 2–3 минуты. Изолирующие упражнения: 60–120 секунд. Отдыхай дольше, если не восстановил дыхание.</p></div></div>
-<div class="tip"><div class="tip-icon">03</div><div class="tip-text"><strong>ВОССТАНОВЛЕНИЕ</strong><p>Хороший сон перед троенеровкой и нормальное питание.</p></div></div>
-<div class="tip"><div class="tip-icon">04</div><div class="tip-text"><strong>ТЕХНИКА ПРЕЖДЕ ВЕСА</strong><p>Ебаные ебланы не гонитесь за весом, делайте на технику сучки.</p></div></div>
-<div class="tip"><div class="tip-icon">05</div><div class="tip-text"><strong>ВРЕМЯ В ЗАЛЕ</strong><p>Время тренеровки не должно превышать более 1,5 часа (День с жим на max не включается)</p></div></div>
-<div class="tip"><div class="tip-icon">06</div><div class="tip-text"><strong>ВОДА</strong><p>Во время тренеровки принимать какую-либо житкость.</p></div></div>
-</div>
+
 <footer class="footer">GYM · NCK · ДАНЯ · ВАНЯ</footer>
 </div>
-<nav class="bottom-nav" aria-label="Дополнительная навигация">
-<a href="#rule">✦ Правила</a><a href="#sil">▤ Силовые</a>
-</nav>
+
+<nav class="bottom-nav"><a href="./full.html" class="active">Тренировки</a><a href="./strength.html">Силовые</a><a href="./rules.html">Правила</a></nav>
+<nav class="bottom-nav"><a href="./full.html" class="active">Тренировки</a><a href="./strength.html">Силовые</a><a href="./rules.html">Правила</a></nav>
 </body>
 </html>
